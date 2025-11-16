@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard Analisis Laptop — Merek & Prosesor & RAM & Storage</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- PapaParse untuk baca CSV dengan aman -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1>Dashboard Analisis Dataset Laptop</h1>
+      <p class="sub">Analisis kategori: Merek, Prosesor, RAM, Storage — Data dari <code>laptop_data.csv</code></p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Data mentah -->
+    <section class="card" data-animate>
+      <h2>Data Mentah (Semua Baris)</h2>
+      <div class="table-wrap">
+        <table id="raw-table">
+          <thead id="raw-thead"></thead>
+          <tbody id="raw-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Deskriptif singkat -->
+    <section class="card" data-animate>
+      <h2>Ringkasan Deskriptif</h2>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-title">Jumlah Baris</div>
+          <div class="kpi-value" id="count-rows">-</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-title">Rata-rata Harga</div>
+          <div class="kpi-value" id="mean-price">-</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-title">Median Harga</div>
+          <div class="kpi-value" id="median-price">-</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-title">Rentang Harga (min - max)</div>
+          <div class="kpi-value" id="range-price">-</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kategori & Grafik -->
+    <section class="card" data-animate>
+      <h2>Analisis Kategori</h2>
+      <div class="category-grid">
+        <div class="cat-card">
+          <h3>Merek (Brand)</h3>
+          <div id="brand-table" class="freq-table"></div>
+          <canvas id="brandChart"></canvas>
+        </div>
+
+        <div class="cat-card">
+          <h3>Prosesor</h3>
+          <div id="cpu-table" class="freq-table"></div>
+          <canvas id="cpuChart"></canvas>
+        </div>
+
+        <div class="cat-card">
+          <h3>RAM (GB)</h3>
+          <div id="ram-table" class="freq-table"></div>
+          <canvas id="ramChart"></canvas>
+        </div>
+
+        <div class="cat-card">
+          <h3>Storage (GB / TB)</h3>
+          <div id="storage-table" class="freq-table"></div>
+          <canvas id="storageChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" data-animate>
+      <h2>Catatan</h2>
+      <p class="muted">Harga pada file diharapkan diisi dalam satuan juta (contoh: <code>9.5</code> berarti 9.5 juta). Jika header menyebut "juta", otomatis dikonversi ke rupiah.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Made with — M. Askhabur Rida' - 240602007
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
